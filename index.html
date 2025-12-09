@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAINZ QUEST — Level Up IRL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚔️</span>
+                <h1>GAINZ QUEST</h1>
+            </div>
+            <div class="total-level">
+                <span class="label">TOTAL LEVEL</span>
+                <span class="value" id="totalLevel">7</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Character View -->
+            <section class="character-panel">
+                <div class="panel-header">
+                    <h2>⚡ MUSCLE STATS</h2>
+                </div>
+                <div class="character-view">
+                    <div class="body-container">
+                        <svg class="body-svg" viewBox="0 0 200 400" id="bodySvg">
+                            <!-- Head -->
+                            <circle cx="100" cy="30" r="25" class="body-part head" />
+                            
+                            <!-- Neck -->
+                            <rect x="90" y="55" width="20" height="15" class="body-part neck" />
+                            
+                            <!-- Shoulders -->
+                            <ellipse cx="55" cy="85" rx="20" ry="12" class="body-part muscle" data-muscle="shoulders" />
+                            <ellipse cx="145" cy="85" rx="20" ry="12" class="body-part muscle" data-muscle="shoulders" />
+                            
+                            <!-- Chest -->
+                            <path d="M60 90 Q100 85 140 90 Q145 110 140 120 Q100 130 60 120 Q55 110 60 90" class="body-part muscle" data-muscle="chest" />
+                            
+                            <!-- Core/Abs -->
+                            <path d="M70 125 L130 125 L125 200 L75 200 Z" class="body-part muscle" data-muscle="core" />
+                            
+                            <!-- Biceps -->
+                            <ellipse cx="40" cy="130" rx="12" ry="25" class="body-part muscle" data-muscle="biceps" />
+                            <ellipse cx="160" cy="130" rx="12" ry="25" class="body-part muscle" data-muscle="biceps" />
+                            
+                            <!-- Triceps (behind biceps visually) -->
+                            <ellipse cx="35" cy="135" rx="8" ry="20" class="body-part muscle triceps-visual" data-muscle="triceps" />
+                            <ellipse cx="165" cy="135" rx="8" ry="20" class="body-part muscle triceps-visual" data-muscle="triceps" />
+                            
+                            <!-- Forearms -->
+                            <ellipse cx="35" cy="180" rx="8" ry="22" class="body-part forearm" />
+                            <ellipse cx="165" cy="180" rx="8" ry="22" class="body-part forearm" />
+                            
+                            <!-- Hands -->
+                            <circle cx="35" cy="210" r="8" class="body-part hand" />
+                            <circle cx="165" cy="210" r="8" class="body-part hand" />
+                            
+                            <!-- Back (shown as outline) -->
+                            <path d="M65 95 Q100 100 135 95" class="body-part muscle back-visual" data-muscle="back" stroke-width="8" fill="none" />
+                            
+                            <!-- Legs/Quads -->
+                            <path d="M75 205 L65 300 L85 300 L95 205 Z" class="body-part muscle" data-muscle="legs" />
+                            <path d="M105 205 L115 300 L135 300 L125 205 Z" class="body-part muscle" data-muscle="legs" />
+                            
+                            <!-- Calves -->
+                            <ellipse cx="75" cy="340" rx="10" ry="30" class="body-part calf" />
+                            <ellipse cx="125" cy="340" rx="10" ry="30" class="body-part calf" />
+                            
+                            <!-- Feet -->
+                            <ellipse cx="75" cy="380" rx="12" ry="8" class="body-part foot" />
+                            <ellipse cx="125" cy="380" rx="12" ry="8" class="body-part foot" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Muscle Stats List -->
+                <div class="stats-list" id="statsList">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+
+            <!-- Center Panel - Log Workout -->
+            <section class="workout-panel">
+                <div class="panel-header">
+                    <h2>🏋️ LOG WORKOUT</h2>
+                </div>
+                
+                <div class="profile-setup" id="profileSetup">
+                    <h3>⚙️ WARRIOR SETUP</h3>
+                    <div class="input-group">
+                        <label>Your Body Weight (kg)</label>
+                        <input type="number" id="bodyWeight" placeholder="75" min="30" max="300">
+                    </div>
+                    <button class="btn btn-primary" id="saveProfile">LOCK IN STATS</button>
+                </div>
+
+                <div class="workout-form" id="workoutForm">
+                    <div class="input-group">
+                        <label>Select Exercise</label>
+                        <select id="exerciseSelect">
+                            <optgroup label="🫁 CHEST">
+                                <option value="bench_press" data-muscle="chest">Bench Press</option>
+                                <option value="incline_bench" data-muscle="chest">Incline Bench Press</option>
+                                <option value="dumbbell_fly" data-muscle="chest">Dumbbell Fly</option>
+                                <option value="push_ups" data-muscle="chest">Push Ups</option>
+                                <option value="cable_crossover" data-muscle="chest">Cable Crossover</option>
+                            </optgroup>
+                            <optgroup label="🦴 BACK">
+                                <option value="deadlift" data-muscle="back">Deadlift</option>
+                                <option value="pull_ups" data-muscle="back">Pull Ups</option>
+                                <option value="barbell_row" data-muscle="back">Barbell Row</option>
+                                <option value="lat_pulldown" data-muscle="back">Lat Pulldown</option>
+                                <option value="seated_row" data-muscle="back">Seated Row</option>
+                            </optgroup>
+                            <optgroup label="💪 SHOULDERS">
+                                <option value="overhead_press" data-muscle="shoulders">Overhead Press</option>
+                                <option value="lateral_raise" data-muscle="shoulders">Lateral Raise</option>
+                                <option value="front_raise" data-muscle="shoulders">Front Raise</option>
+                                <option value="face_pull" data-muscle="shoulders">Face Pull</option>
+                                <option value="arnold_press" data-muscle="shoulders">Arnold Press</option>
+                            </optgroup>
+                            <optgroup label="💪 BICEPS">
+                                <option value="barbell_curl" data-muscle="biceps">Barbell Curl</option>
+                                <option value="dumbbell_curl" data-muscle="biceps">Dumbbell Curl</option>
+                                <option value="hammer_curl" data-muscle="biceps">Hammer Curl</option>
+                                <option value="preacher_curl" data-muscle="biceps">Preacher Curl</option>
+                            </optgroup>
+                            <optgroup label="💪 TRICEPS">
+                                <option value="tricep_pushdown" data-muscle="triceps">Tricep Pushdown</option>
+                                <option value="skull_crusher" data-muscle="triceps">Skull Crusher</option>
+                                <option value="tricep_dip" data-muscle="triceps">Tricep Dip</option>
+                                <option value="overhead_extension" data-muscle="triceps">Overhead Extension</option>
+                            </optgroup>
+                            <optgroup label="🦵 LEGS">
+                                <option value="squat" data-muscle="legs">Squat</option>
+                                <option value="leg_press" data-muscle="legs">Leg Press</option>
+                                <option value="lunges" data-muscle="legs">Lunges</option>
+                                <option value="leg_curl" data-muscle="legs">Leg Curl</option>
+                                <option value="leg_extension" data-muscle="legs">Leg Extension</option>
+                                <option value="calf_raise" data-muscle="legs">Calf Raise</option>
+                            </optgroup>
+                            <optgroup label="🔥 CORE">
+                                <option value="plank" data-muscle="core">Plank (seconds)</option>
+                                <option value="crunches" data-muscle="core">Crunches</option>
+                                <option value="leg_raise" data-muscle="core">Leg Raise</option>
+                                <option value="russian_twist" data-muscle="core">Russian Twist</option>
+                                <option value="cable_crunch" data-muscle="core">Cable Crunch</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="weightInput" placeholder="60" min="0" max="500">
+                        </div>
+                        <div class="input-group">
+                            <label>Reps</label>
+                            <input type="number" id="repsInput" placeholder="10" min="1" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label>Sets</label>
+                            <input type="number" id="setsInput" placeholder="3" min="1" max="20">
+                        </div>
+                    </div>
+
+                    <div class="xp-preview" id="xpPreview">
+                        <span class="xp-label">XP TO GAIN:</span>
+                        <span class="xp-value">+0</span>
+                    </div>
+
+                    <button class="btn btn-log" id="logWorkout">
+                        <span>⚔️ LOG & GAIN XP</span>
+                    </button>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>📜 RECENT GAINS</h3>
+                    <div class="activity-list" id="activityList">
+                        <p class="empty-state">No workouts logged yet. Start your quest!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Level Requirements -->
+            <section class="requirements-panel">
+                <div class="panel-header">
+                    <h2>🔓 LEVEL THRESHOLDS</h2>
+                </div>
+                <div class="requirements-info">
+                    <p>Break through level gates by hitting strength milestones!</p>
+                </div>
+                <div class="muscle-selector">
+                    <select id="reqMuscleSelect">
+                        <option value="chest">Chest</option>
+                        <option value="back">Back</option>
+                        <option value="shoulders">Shoulders</option>
+                        <option value="biceps">Biceps</option>
+                        <option value="triceps">Triceps</option>
+                        <option value="legs">Legs</option>
+                        <option value="core">Core</option>
+                    </select>
+                </div>
+                <div class="requirements-list" id="requirementsList">
+                    <!-- Generated by JS -->
+                </div>
+                
+                <!-- Unlock Threshold Modal Trigger -->
+                <div class="threshold-check" id="thresholdCheck">
+                    <h4>🎯 ATTEMPT THRESHOLD</h4>
+                    <p>Record your max lift to unlock the next level gate!</p>
+                    <div class="input-group">
+                        <label>Your Max Lift (kg)</label>
+                        <input type="number" id="maxLiftInput" placeholder="100">
+                    </div>
+                    <button class="btn btn-unlock" id="attemptUnlock">⚡ ATTEMPT UNLOCK</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Level Up Modal -->
+        <div class="modal-overlay" id="levelUpModal">
+            <div class="modal-content level-up-modal">
+                <div class="level-up-effects"></div>
+                <h2>🎉 LEVEL UP!</h2>
+                <div class="level-up-details">
+                    <span class="muscle-name" id="levelUpMuscle">CHEST</span>
+                    <div class="level-change">
+                        <span class="old-level" id="oldLevel">9</span>
+                        <span class="arrow">→</span>
+                        <span class="new-level" id="newLevel">10</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="closeLevelUp">NICE!</button>
+            </div>
+        </div>
+
+        <!-- Threshold Unlocked Modal -->
+        <div class="modal-overlay" id="thresholdModal">
+            <div class="modal-content threshold-modal">
+                <div class="threshold-effects"></div>
+                <h2>🔓 THRESHOLD UNLOCKED!</h2>
+                <p class="threshold-message" id="thresholdMessage">You can now level past 40!</p>
+                <button class="btn btn-primary" id="closeThreshold">LET'S GO!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
